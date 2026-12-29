@@ -295,6 +295,10 @@ function run-format {
   local TIMEFORMAT="Formatted ${lang} in %lR"
 
   local files=$(ls-files "$lang" "$@")
+  if [[ -n "${WORKSPACE:-}" && "$lang" == Shell && -z "$files" ]]; then
+    echo "No shell files discovered in $PWD" >&2
+    exit 1
+  fi
   if [ -n "$files" ] && [ -n "$bin" ]; then
     case "$lang" in
       'Protocol Buffer')
