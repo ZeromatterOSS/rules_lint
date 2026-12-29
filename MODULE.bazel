@@ -4,10 +4,11 @@ module(
     name = "rules_lint",
     bazel_compatibility = [">=7.6.0"],
     compatibility_level = 1,
+    version = "3.0.0-alpha.2",
 )
 
 # NOTE: when publishing to BCR, we patch this to be True, as we publish pre-built binaries with our releases.
-IS_RELEASE = False
+IS_RELEASE = True
 
 # We don't actually depend directly on aspect_bazel_lib, but we do require this
 # version be used transitively so that it doesn't produce conflicting actions
